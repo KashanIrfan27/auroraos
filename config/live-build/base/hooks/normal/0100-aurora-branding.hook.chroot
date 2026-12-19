@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Applying OS branding and permissions..."
+
+if [ -f /etc/aurora-os-release ]; then
+    cp /etc/aurora-os-release /etc/os-release
+    rm -f /etc/aurora-os-release
+fi
+
+echo "auroraos" > /etc/hostname
+
+if [ -f /etc/hosts ]; then
+    if ! grep -q "auroraos" /etc/hosts; then
+        printf "127.0.1.1\tauroraos\n" >> /etc/hosts
+    fi
+fi
+
+# Ensure executable bits on AuroraOS utilities (in case git/Windows dropped them)
+chmod 0755 /usr/local/bin/aurora-* 2>/dev/null || true
+
+# Enable os-prober in GRUB defaults (read-only Windows detection for Phase 2+)
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/90-aurora.cfg <<'EOF'
+GRUB_DISTRIBUTOR="AuroraOS"
+GRUB_DISABLE_OS_PROBER=false
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+EOF
+
+# Friendly MOTD
+cat > /etc/motd <<'EOF'
+Welcome to AuroraOS 1.0 (Nebula) — Phase 1 Minimal Live Environment
+Run 'aurora-sysinfo' or 'sudo aurora-boot-report' for diagnostics.
+EOF

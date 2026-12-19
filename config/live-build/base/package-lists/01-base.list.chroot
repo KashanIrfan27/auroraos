@@ -1,0 +1,58 @@
+# AuroraOS Phase 1: Core Debian 13 (trixie) Live & Boot Stack
+# Keep this list minimal so Phase 1 builds fast and verifies cleanly in VMware.
+
+# Kernel & init
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+dbus
+dbus-user-session
+sudo
+
+# Localization & console
+locales
+keyboard-configuration
+console-setup
+tzdata
+kbd
+
+# Core CLI & networking
+ca-certificates
+curl
+wget
+gnupg
+less
+nano
+tmux
+bash-completion
+openssh-client
+network-manager
+wpasupplicant
+iw
+rfkill
+iproute2
+iputils-ping
+bind9-dnsutils
+
+# UEFI Secure Boot & partitioning/dual-boot inspection
+grub-efi-amd64-signed
+shim-signed
+grub-common
+grub2-common
+os-prober
+efibootmgr
+dosfstools
+mtools
+parted
+gdisk
+ntfs-3g
+e2fsprogs
+btrfs-progs
+nvme-cli
+
+# Boot splash (Plymouth)
+plymouth
+plymouth-themes
+plymouth-label

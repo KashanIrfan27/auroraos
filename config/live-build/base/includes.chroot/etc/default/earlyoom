@@ -1,0 +1,4 @@
+# AuroraOS earlyoom configuration
+# Prevents kernel freeze under memory pressure on 2 GB / 4 GB machines.
+# Avoid killing display manager, compositor, session, or NetworkManager.
+EARLYOOM_ARGS="-r 60 -m 10 -s 10 --avoid '(^|/)(systemd|kwin_wayland|plasmashell|sddm|Xorg|NetworkManager|sshd)$' --prefer '(^|/)(chrome|chromium|firefox|Web Content|rustc|cc1plus|ld)$'"

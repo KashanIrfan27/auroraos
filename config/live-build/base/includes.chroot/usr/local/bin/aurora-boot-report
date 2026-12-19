@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OUT="${1:-/var/log/aurora-phase1-report.txt}"
+mkdir -p "$(dirname "$OUT")"
+
+{
+  echo "# AuroraOS Phase 1 Boot Report"
+  echo "Timestamp: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+  echo
+  /usr/local/bin/aurora-sysinfo
+  echo
+  echo "--- Top 15 systemd-analyze blame ---"
+  systemd-analyze blame 2>/dev/null | head -n 15 || true
+  echo
+  echo "--- Running services ---"
+  systemctl list-units --type=service --state=running --no-pager 2>/dev/null || true
+  echo
+  echo "--- Firmware files present (key) ---"
+  ls -1 /lib/firmware/iwlwifi-8265-*.ucode 2>/dev/null || echo "iwlwifi-8265 missing!"
+  ls -1 /lib/firmware/intel/sof/sof-*.ri 2>/dev/null | head -n 5 || echo "sof firmware not listed"
+  echo
+  echo "--- earlyoom & zramswap status ---"
+  systemctl is-active earlyoom zramswap NetworkManager 2>&1 || true
+  echo
+  echo "--- os-prober check (read-only) ---"
+  if command -v os-prober >/dev/null 2>&1 && [ "$(id -u)" -eq 0 ]; then
+    os-prober 2>/dev/null || echo "(no other OS detected)"
+  else
+    echo "(run with sudo to probe other OS partitions)"
+  fi
+} | tee "$OUT"
+
+echo
+echo "Saved report to: $OUT"

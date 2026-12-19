@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "================================================================"
+echo "  AuroraOS 1.0 (Nebula) — Phase 1 System & Hardware Diagnostics"
+echo "================================================================"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+  echo "OS:         ${PRETTY_NAME:-unknown}"
+fi
+echo "Kernel:     $(uname -r) ($(uname -m))"
+echo "Hostname:   $(hostname)"
+if [ -d /sys/firmware/efi ]; then
+  sb="unknown"
+  sb_file=$(find /sys/firmware/efi/efivars -maxdepth 1 -name 'SecureBoot-*' 2>/dev/null | head -n1 || true)
+  if [ -n "$sb_file" ] && [ -r "$sb_file" ]; then
+    sb_byte=$(od -An -t u1 -j4 -N1 "$sb_file" 2>/dev/null | tr -d ' ' || true)
+    if [ "$sb_byte" = "1" ]; then sb="enabled"; elif [ "$sb_byte" = "0" ]; then sb="disabled"; fi
+  fi
+  echo "Firmware:   UEFI (Secure Boot: ${sb})"
+else
+  echo "Firmware:   Legacy BIOS"
+fi
+echo "CPU:        $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')"
+echo
+echo "--- Memory (free -m) ---"
+free -m
+echo
+echo "--- Swap / ZRAM ---"
+swapon --show 2>/dev/null || echo "(no active swap)"
+echo
+echo "--- Boot Time (systemd-analyze) ---"
+systemd-analyze 2>/dev/null || echo "(systemd-analyze unavailable)"
+echo
+echo "--- Block Devices & Partitions ---"
+lsblk -o NAME,SIZE,TYPE,FSTYPE,PARTLABEL,LABEL,MOUNTPOINT
+echo
+echo "--- Graphics / Network / Audio / Bluetooth PCI ---"
+lspci -nn 2>/dev/null | grep -iE 'vga|display|network|ethernet|audio|multimedia|sd host|card reader' || echo "(lspci unavailable)"
+echo
+echo "--- Key Loaded Kernel Modules ---"
+lsmod | grep -E '^(i915|iwlwifi|btusb|snd_hda_intel|snd_sof|rtsx_pci|zram|e1000e)\b' || echo "(none of target laptop modules loaded — expected inside VM)"

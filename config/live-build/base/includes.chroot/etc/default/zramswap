@@ -1,0 +1,5 @@
+# AuroraOS zram configuration (zram-tools)
+# Compressed RAM swap keeps 2 GB systems responsive and 4 GB+ systems smooth.
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

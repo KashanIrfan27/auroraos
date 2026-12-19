@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Configuring Plymouth boot splash..."
+
+THEME_DIR="/usr/share/plymouth/themes/aurora"
+if [ -d "$THEME_DIR" ] && [ -f "$THEME_DIR/aurora.plymouth" ]; then
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme aurora || true
+    fi
+else
+    echo "[AuroraOS hook] WARNING: custom aurora Plymouth theme missing; falling back to spinner"
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme spinner || true
+    fi
+fi
+
+# Ensure KMS drivers load smoothly in initramfs for Intel HD 620 & Plymouth
+mkdir -p /etc/initramfs-tools
+if ! grep -q "^i915$" /etc/initramfs-tools/modules 2>/dev/null; then
+    echo "i915" >> /etc/initramfs-tools/modules
+fi
+
+# Rebuild initramfs so Plymouth theme + i915 are embedded
+update-initramfs -u -k all || true

@@ -1,0 +1,11 @@
+PRETTY_NAME="AuroraOS 1.0 (Nebula)"
+NAME="AuroraOS"
+VERSION_ID="1.0"
+VERSION="1.0 (Nebula)"
+VERSION_CODENAME=nebula
+ID=auroraos
+ID_LIKE=debian
+HOME_URL="https://github.com/OWNER/auroraos"
+SUPPORT_URL="https://github.com/OWNER/auroraos/issues"
+BUG_REPORT_URL="https://github.com/OWNER/auroraos/issues"
+DEBIAN_BASE=trixie

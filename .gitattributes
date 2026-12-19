@@ -1,0 +1,34 @@
+# Enforce LF line endings for all Linux build scripts, configs, and CI files
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.hook.chroot text eol=lf
+*.hook.binary text eol=lf
+*.list.chroot text eol=lf
+*.list.binary text eol=lf
+*.cfg text eol=lf
+*.conf text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.plymouth text eol=lf
+*.script text eol=lf
+Dockerfile text eol=lf
+build.sh text eol=lf
+os-release text eol=lf
+zramswap text eol=lf
+earlyoom text eol=lf
+aurora-* text eol=lf
+
+# Windows PowerShell scripts keep CRLF
+*.ps1 text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.pf2 binary
+*.iso binary
+*.vmdk binary

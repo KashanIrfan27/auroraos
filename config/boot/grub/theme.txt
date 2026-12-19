@@ -1,0 +1,50 @@
+# AuroraOS GRUB2 Theme — Original Midnight Glass Aesthetic
+# No Apple trademarks, logos, SF fonts, or proprietary imagery.
+
+desktop-image: "background.png"
+desktop-image-scale-method: "crop"
+desktop-color: "#090C14"
+title-text: ""
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-font: "Aurora Mono 14"
+
++ boot_menu {
+    left = 26%
+    top = 36%
+    width = 48%
+    height = 38%
+    item_font = "Aurora Sans 16"
+    item_color = "#CBD5E1"
+    selected_item_font = "Aurora Sans Bold 16"
+    selected_item_color = "#FFFFFF"
+    item_height = 44
+    item_padding = 14
+    item_spacing = 8
+    selected_item_pixmap_style = "select_*.png"
+    menu_pixmap_style = "menu_*.png"
+    scrollbar = false
+}
+
++ label {
+    left = 0%
+    top = 82%
+    width = 100%
+    align = "center"
+    id = "__timeout__"
+    text = "Starting AuroraOS in %d s  ·  Enter to boot  ·  E to edit"
+    font = "Aurora Sans 13"
+    color = "#94A3B8"
+}
+
++ label {
+    left = 0%
+    top = 91%
+    width = 100%
+    align = "center"
+    text = "AuroraOS 1.0 (Nebula)  ·  Debian 13 Trixie Base  ·  UEFI / Secure Boot Ready"
+    font = "Aurora Sans 12"
+    color = "#64748B"
+}

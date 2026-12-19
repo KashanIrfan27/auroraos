@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Enabling zram, earlyoom, and NetworkManager..."
+
+systemctl enable zramswap.service 2>/dev/null || true
+systemctl enable earlyoom.service 2>/dev/null || true
+systemctl enable NetworkManager.service 2>/dev/null || true
+
+# Trim unnecessary boot delay services if present
+systemctl disable NetworkManager-wait-online.service 2>/dev/null || true

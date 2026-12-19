@@ -1,0 +1,8 @@
+# AuroraOS Phase 1: Memory Protection, ZRAM & Diagnostics
+zram-tools
+earlyoom
+htop
+python3
+jq
+util-linux
+procps

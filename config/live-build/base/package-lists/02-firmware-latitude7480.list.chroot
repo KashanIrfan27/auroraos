@@ -1,0 +1,28 @@
+# AuroraOS Phase 1: Dell Latitude 7480 Hardware Support & Firmware
+# Requires Debian archive areas: main contrib non-free non-free-firmware
+
+# CPU microcode & Intel GPU / Wi-Fi / Audio firmware
+intel-microcode
+firmware-iwlwifi
+firmware-intel-graphics
+firmware-intel-misc
+firmware-sof-signed
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+
+# Intel HD Graphics 620 hardware acceleration & Vulkan/OpenGL checks
+intel-media-va-driver
+mesa-utils
+vainfo
+
+# Bluetooth & firmware updates (Dell BIOS via fwupd)
+bluez
+fwupd
+
+# Hardware inspection utilities
+pciutils
+usbutils
+dmidecode
+acpi
+lshw

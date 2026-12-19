@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Configuring live-config user and locale defaults..."
+
+mkdir -p /etc/live/config.conf.d
+cat > /etc/live/config.conf.d/10-aurora.conf <<'EOF'
+LIVE_HOSTNAME="auroraos"
+LIVE_USERNAME="aurora"
+LIVE_USER_FULLNAME="AuroraOS Live User"
+LIVE_LOCALES="en_US.UTF-8"
+LIVE_TIMEZONE="UTC"
+EOF
+
+# Ensure en_US.UTF-8 locale is generated
+if [ -f /etc/locale.gen ]; then
+    sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+    locale-gen || true
+fi
+
+# Auto-emit Phase 1 report to ttyS0 / log shortly after multi-user boot (non-blocking)
+cat > /etc/systemd/system/aurora-phase1-report.service <<'EOF'
+[Unit]
+Description=AuroraOS Phase 1 Boot Verification Report
+After=multi-user.target NetworkManager.service zramswap.service earlyoom.service
+Wants=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/usr/local/bin/aurora-boot-report /var/log/aurora-phase1-report.txt > /dev/null 2>&1 || true; if [ -w /dev/ttyS0 ]; then printf "\n=== AURORA_PHASE1_BOOT_OK ===\n" > /dev/ttyS0; head -n 35 /var/log/aurora-phase1-report.txt > /dev/ttyS0 || true; fi'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl enable aurora-phase1-report.service 2>/dev/null || true

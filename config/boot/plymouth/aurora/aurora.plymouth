@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=AuroraOS
+Description=Original minimal midnight aurora boot animation for AuroraOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aurora
+ScriptFile=/usr/share/plymouth/themes/aurora/aurora.script

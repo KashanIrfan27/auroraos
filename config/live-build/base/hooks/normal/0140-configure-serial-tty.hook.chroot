@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Enabling serial console getty (ttyS0) for VM test logging..."
+
+# Safe in VMware/QEMU and harmless if no serial port is connected on laptop hardware
+systemctl enable serial-getty@ttyS0.service 2>/dev/null || true

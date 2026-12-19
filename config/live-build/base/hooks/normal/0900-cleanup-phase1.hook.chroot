@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+echo "[AuroraOS hook] Cleaning apt caches and temp files..."
+apt-get autoremove --purge -y || true
+apt-get clean || true
+rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*

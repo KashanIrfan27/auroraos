@@ -1,0 +1,24 @@
+# Build outputs (never commit ISOs, caches, or VM images)
+build/
+dist/
+logs/
+cache/
+chroot/
+binary/
+.build/
+auto/
+*.iso
+*.iso.sha256
+*.sha256
+*.log
+*.vmdk
+*.nvram
+*.vmsd
+*.vmx
+*.vmxf
+*.scoreboard
+*.lck/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
